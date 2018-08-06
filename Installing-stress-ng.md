@@ -8,7 +8,7 @@ cd stress-ng-*
 CC=gcc make
 ```
 
-For BW:
+For BW and Titan:
 * Make the following changes in the c files inside the stress-ng-* folder
 ```
 In line 27 of stress-af-alg.c, change
@@ -23,7 +23,9 @@ to
 ```
 * Load the PrgEnv-gnu module
 ```
-module swap PrgEnv-cray PrgEnv-gnu
+module swap PrgEnv-cray PrgEnv-gnu # for BW
+module swap PrgEnv-pgi/5.2.82 PrgEnv-gnu # for Titan
+module load gcc # for Titan
 ```
 * Install stress-ng
 ```
